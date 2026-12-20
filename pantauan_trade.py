@@ -32,7 +32,7 @@ from paper_trading import PaperTrader
 
 # ===================== CONFIG =====================
 SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
-INTERVAL = "15m"            # 1m, 5m, 15m, 1h, 4h, 1d
+INTERVAL = "4h"             # 1m, 5m, 15m, 1h, 4h, 1d
 CHECK_EVERY_SEC = 60        # jeda antar pengecekan
 
 EMA_FAST = 9
@@ -49,7 +49,7 @@ ATR_SL_MULT = 1.5     # jarak stop loss = ATR x angka ini
 RR = 2.0              # risk:reward, target profit = jarak SL x RR
 FEE_PCT = 0.1         # fee per transaksi (%), Binance spot standar 0.1
 PAPER_SLIPPAGE_PCT = 0.02
-PAPER_MAX_HOLD_BARS = 96
+PAPER_MAX_HOLD_BARS = 96   # 96 candle 4h = 16 hari; sama dengan backtest
 PAPER_MAX_DAILY_LOSS_PCT = 3.0
 PAPER_COOLDOWN_BARS = 4
 PAPER_MAX_OPEN_POSITIONS = 2
@@ -461,7 +461,7 @@ def filters_text(flags=None):
         names.append(f"EMA{TREND_EMA}")
     if flags["adx"]:
         names.append(f"ADX>={ADX_MIN}")
-    if flags["htf"]:
+    if flags["htf"] and INTERVAL_MS[INTERVAL] < INTERVAL_MS[HTF_INTERVAL]:
         names.append(f"tren {HTF_INTERVAL}")
     if flags["vol"]:
         names.append("volume")

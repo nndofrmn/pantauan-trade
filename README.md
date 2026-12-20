@@ -24,13 +24,19 @@ dapat berbeda; hasil paper trade dari fallback bukan eksekusi Binance.
 
 ## Status riset
 
-**Belum lolos uji.** Jangan menganggap hasil ini sebagai bukti edge atau
+**Belum lolos uji.** Live sekarang disetel ke 4h setelah backtest 15m
+menunjukkan PF 0.39. Perpindahan timeframe ini bukan bukti edge; jangan
 mengubah parameter berdasarkan data uji yang sama.
 
-- Backtest live-aligned 15m, 365 hari, konfigurasi pantauan
+- Backtest 15m, 365 hari, konfigurasi pantauan
   (EMA200 + ADX>=20 + tren 4h): 284 trade, win 25.0%, PF 0.39, rata-rata
   -0.77R. PF per aset: BTC 0.31, ETH 0.36, SOL 0.48; tidak ada aset dengan
   PF > 1. Hasil ini tidak menghitung bootstrap CI.
+- Backtest 4h, 365 hari, konfigurasi pantauan (EMA200 + ADX>=20): 35 trade,
+  win 17.1%, PF 0.34, rata-rata -0.61R. PF per aset: BTC 0.32 (18 trade),
+  ETH 0.25 (8), SOL 0.48 (9); tidak ada aset dengan PF > 1. Backtest ini
+  long-only, sementara monitor juga membuat simulasi short; HTF 4h filter
+  tidak berlaku ketika candle dasar juga 4h. Bootstrap CI tidak dihitung.
 - Uji `riset.py` 4h, 1095 hari dengan pemisahan latih/uji 67/33:
   Donchian 40 candle + trailing stop ATR x4 terpilih dari data latih.
   Data uji: 52 trade, PF 1.14, rata-rata +0.05R, PF > 1 pada 2 dari 3 aset,

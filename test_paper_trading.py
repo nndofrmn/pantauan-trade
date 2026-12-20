@@ -141,7 +141,9 @@ class PaperTraderTests(unittest.TestCase):
                 patch.object(pantauan_trade, "notify"):
             pantauan_trade.check_symbol("TESTUSDT", self.trader)
 
-        trade = self.trader.get_trade("TESTUSDT|15m|ema|long|2000")
+        trade = self.trader.get_trade(
+            f"TESTUSDT|{pantauan_trade.INTERVAL}|ema|long|2000"
+        )
         self.assertEqual(trade["status"], "OPEN")
         self.assertEqual(trade["entry_time"], 3000)
         self.assertEqual(trade["entry_price"], 101)
@@ -161,7 +163,9 @@ class PaperTraderTests(unittest.TestCase):
                 patch.object(pantauan_trade, "notify"):
             pantauan_trade.check_symbol("TESTUSDT", self.trader)
 
-        trade = self.trader.get_trade("TESTUSDT|15m|rsi|long|2000")
+        trade = self.trader.get_trade(
+            f"TESTUSDT|{pantauan_trade.INTERVAL}|rsi|long|2000"
+        )
         self.assertEqual(trade["status"], "OPEN")
 
     def test_klines_request_retries_transient_network_failure(self):
@@ -333,6 +337,21 @@ class PaperTraderTests(unittest.TestCase):
         )
         self.assertEqual(trade["status"], "DAILY_RISK_LIMIT")
         self.assertIn("DAILY_RISK_LIMIT", trade["filter_reason"])
+
+
+class ConfigTests(unittest.TestCase):
+    def test_live_interval_is_4h(self):
+        self.assertEqual(pantauan_trade.INTERVAL, "4h")
+
+    def test_live_interval_is_supported_by_both_data_sources(self):
+        self.assertIn(pantauan_trade.INTERVAL, pantauan_trade.INTERVAL_MS)
+        self.assertIn(pantauan_trade.INTERVAL, pantauan_trade.OKX_INTERVALS)
+
+    def test_same_timeframe_htf_filter_is_not_reported_as_active(self):
+        self.assertEqual(
+            pantauan_trade.filters_text(),
+            "EMA200, ADX>=20",
+        )
 
 
 if __name__ == "__main__":
