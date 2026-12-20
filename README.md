@@ -22,6 +22,16 @@ Binance adalah sumber utama. Jika kedua endpoint Binance gagal, monitor
 mencoba candle OKX dan mencatat perpindahan feed di log. Harga antar-exchange
 dapat berbeda; hasil paper trade dari fallback bukan eksekusi Binance.
 
+## Tujuan paper trading
+
+Paper trading hanya untuk latihan operasional: memeriksa monitor, notifikasi,
+feed cadangan, dan pencatatan trade. Hasilnya bukan uji edge strategi dan
+bukan dasar untuk memakai uang asli. Backtest yang ada belum menunjukkan edge.
+
+Jika menguji ide strategi baru, gunakan metode `riset.py`: pilih parameter
+hanya dari data latih, buka data uji sekali, catat semua kombinasi, dan jangan
+mengubah parameter setelah melihat hasil uji.
+
 ## Status riset
 
 **Belum lolos uji.** Live sekarang disetel ke 4h setelah backtest 15m
