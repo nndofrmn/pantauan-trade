@@ -3,6 +3,4 @@ __pycache__/
 data_cache/
 *.sqlite3
 *.log
-hasil.txt
-riset.txt
 riset_trades_uji.csv
